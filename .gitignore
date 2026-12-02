@@ -29,3 +29,9 @@ docs/
 *.njsproj
 *.sln
 *.sw?
+
+# Academic certificates (local only)
+/academic/
+
+# Official docs (local only, also covered by /academic/)
+/academic/my_resource/official_docs/
