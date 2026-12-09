@@ -90,13 +90,13 @@ export default function Projects() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true, margin: "-8%" }}
                 transition={{ duration: 0.5, delay: i * 0.07 }}
-                className={`gate-card ${"ai" in p && p.ai ? "gate-card-ai " : ""}group flex flex-col rounded-xl p-7 text-left min-h-80 sm:h-80`}
+                className={`gate-card ${"ai" in p && p.ai ? "gate-card-ai " : ""}group flex flex-col rounded-xl p-7 text-left min-h-80`}
               >
                 <div className="mb-5 flex items-center justify-between">
                   <Swords className="text-mana-bright" size={28} />
                   {"label" in p && p.label && (
                     <span
-                      className="text-[12px] tracking-[0.2em] font-mono font-semibold"
+                      className="flex-1 px-2 text-center text-[10px] tracking-[0.12em] sm:text-[12px] sm:tracking-[0.2em] font-mono font-semibold"
                       style={{ color: rankStyle[p.difficulty].text, textShadow: `0 0 10px ${rankStyle[p.difficulty].glow}, 0 0 20px ${rankStyle[p.difficulty].glow}` }}
                     >
                       {p.label}
@@ -105,10 +105,10 @@ export default function Projects() {
                   <RankBadge rank={p.difficulty} />
                 </div>
                 <h3 className="font-display text-2xl text-slate-100">{p.title}</h3>
-                <p className="mt-1 flex-1 text-sm leading-relaxed text-slate-200 line-clamp-4" style={{ textShadow: "0 0 12px rgba(255,255,255,0.25)" }}>
+                <p className="mt-1 text-sm leading-relaxed text-slate-200 line-clamp-3" style={{ textShadow: "0 0 12px rgba(255,255,255,0.25)" }}>
                   {p.blurb}
                 </p>
-                <div className="mt-5 flex flex-wrap gap-2 min-h-7">
+                <div className="mt-auto pt-5 flex flex-wrap gap-2 min-h-7">
                   {p.tech.map((t) => (
                     <span
                       key={t}
@@ -119,7 +119,7 @@ export default function Projects() {
                     </span>
                   ))}
                 </div>
-                <div className="mt-auto pt-4 flex justify-center">
+                <div className="hidden pt-4 sm:flex justify-center">
                   <span
                     className="text-xs tracking-widest opacity-0 transition-opacity group-hover:opacity-100 font-semibold"
                     style={{ color: palette.system, textShadow: `0 0 10px rgba(${palette.systemRGB},0.9), 0 0 20px rgba(${palette.systemRGB},0.7)` }}

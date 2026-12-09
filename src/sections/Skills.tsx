@@ -131,14 +131,14 @@ export default function Skills() {
                   />
 
                   {/* Skill cards */}
-                  <div className="flex w-full flex-col items-center gap-0 pb-4 px-2">
+                  <div className="grid w-full max-w-[380px] grid-cols-2 gap-2 pb-4 px-1 sm:flex sm:max-w-none sm:flex-col sm:items-center sm:gap-0 sm:px-2">
                     {catSkills.map((s, si) => {
                       const skillDelay = delay + 0.25 + si * 0.07;
                       return (
-                        <div key={s.name} className="flex w-full max-w-[260px] flex-col items-center md:w-auto md:max-w-none">
+                        <div key={s.name} className="flex w-full flex-col items-center max-sm:odd:last:col-span-2 max-sm:odd:last:mx-auto max-sm:odd:last:w-[calc(50%-4px)] sm:max-w-[260px] md:w-auto md:max-w-none">
                           {si > 0 && (
                             <motion.div
-                              className="w-px"
+                              className="hidden w-px sm:block"
                               style={{ background: TRUNK_COLOR, height: 8, boxShadow: LINE_GLOW }}
                               initial={{ scaleY: 0, originY: 0 }}
                               whileInView={{ scaleY: 1 }}
@@ -148,11 +148,10 @@ export default function Skills() {
                           )}
 
                           <motion.div
-                            className="skill-card group relative w-full overflow-hidden rounded border md:w-[190px]"
+                            className="skill-card group relative flex h-full w-full flex-col justify-center overflow-hidden rounded border px-2.5 py-2.5 sm:px-4 md:w-[190px]"
                             style={{
                               borderColor: `rgba(${palette.goldRGB},0.45)`,
                               background: `rgba(${palette.goldRGB},0.07)`,
-                              padding: "10px 16px",
                               transition: "transform 0.15s ease, box-shadow 0.15s ease",
                             }}
                             initial={{ opacity: 0, scale: 0.85 }}
@@ -211,7 +210,7 @@ export default function Skills() {
 
                             <div className="relative z-10 flex items-center justify-center">
                               <span
-                                className="font-display text-[14px] leading-tight text-center"
+                                className="font-display text-[12.5px] sm:text-[14px] leading-tight text-center"
                                 style={{ color: GOLD }}
                               >
                                 {s.name}

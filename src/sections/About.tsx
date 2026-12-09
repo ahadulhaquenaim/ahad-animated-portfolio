@@ -12,7 +12,7 @@ const panelIcons: Record<string, string> = {
 
 export default function About() {
   return (
-    <section id="about" className="relative z-10 mx-auto max-w-screen-2xl px-5 py-20 sm:px-10 sm:py-24">
+    <section id="about" className="relative z-10 mx-auto max-w-screen-2xl overflow-x-clip px-5 py-20 sm:px-10 sm:py-24">
       <SectionHeading kicker="ABOUT ME" title={about.title} />
 
       <div className="grid items-center gap-10 md:gap-20 md:grid-cols-[5fr_6fr]">

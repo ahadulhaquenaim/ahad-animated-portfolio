@@ -162,7 +162,7 @@ export default function Sports() {
         {/* Intro flavour text */}
         <div className="mb-12 text-center">
           <p
-            className="mx-auto max-w-xl text-sm tracking-widest font-mono"
+            className="mx-auto max-w-xl px-4 text-xs sm:text-sm tracking-widest font-mono"
             style={{ color: `rgba(${palette.sparkRGB},0.6)` }}
           >
             ✦ THREE DUNGEONS AWAIT — EACH HOLDS THE TROPHIES OF BATTLE ✦

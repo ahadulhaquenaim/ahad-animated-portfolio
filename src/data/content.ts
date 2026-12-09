@@ -20,7 +20,7 @@ const copai3 = "https://res.cloudinary.com/dumsdgz85/image/upload/v1781118407/co
 const copai4 = "https://res.cloudinary.com/dumsdgz85/image/upload/v1781118407/copai4_qq4jfk.png";
 const copai5 = "https://res.cloudinary.com/dumsdgz85/image/upload/v1781118406/copai5_jbznpl.png";
 const atsPreview = "https://res.cloudinary.com/dumsdgz85/image/upload/v1781118407/ats_sakcph.png";
-const thaiCraftPreview = "https://res.cloudinary.com/dumsdgz85/image/upload/v1781118412/thai-craft_ljtwqy.png";
+const aiReadyCefaloPreview = `${import.meta.env.BASE_URL}projects/ai-ready-cefalo.png`;
 
 /** Any icon that renders from a `size` prop (lucide + our brand icons). */
 export type IconComponent = (props: {
@@ -136,6 +136,27 @@ export const skills: { name: string; rank: Rank; value: number }[] = [
 // Each project is a "dungeon raid". difficulty maps to a rank badge.
 export const projects = [
   {
+    title: "AI Application Tracking System",
+    label: "Applicant Tracking System",
+    ai: true,
+    difficulty: "S" as Rank,
+    blurb:
+      "Contributed as a team member to a large-scale, production-grade ATS featuring a public job portal and an internal HR/admin dashboard, supporting end-to-end recruitment workflows. Developed and extended RESTful APIs across multiple NestJS modules covering candidate management, job postings, interview scheduling, evaluations, RBAC, and ABAC. Integrated Google Calendar API for automated interview scheduling and HackerRank API for in-platform coding assessments. Implemented multi-stage candidate tracking, dynamic application forms, and bulk Excel/PDF export for HR/admin reporting. Developed an AI-powered candidate shortlisting and scoring feature that automatically evaluates applicants against job requirements, reducing manual screening effort for the HR team. Architected a 14-step agentic interview workflow using LangGraph.js, supporting automated question planning, recruiter review, candidate interviews, evaluation, and hiring decisions with human-in-the-loop checkpoints and persistent workflow state. Built a real-time conversational interview engine using LiveKit Agents, ElevenLabs (STT/TTS), and LLM-driven turn management, enabling dynamic follow-up questions, response clarification, and natural voice interactions. Integrated Gemini, Claude, and OpenAI through a role-based model registry to evaluate candidate responses against structured criteria with evidence-based scoring and cross-model quality validation.",
+    tech: ["TypeScript", "NestJS", "Next.js", "Prisma", "MySQL", "Ant Design", "Zustand", "Redis", "AWS S3", "Docker", "JWT", "LangGraph.js", "LangChain", "LiveKit Agents", "ElevenLabs", "Gemini", "Claude", "OpenAI", "Langfuse", "OpenTelemetry"],
+    preview: atsPreview,
+    link: "https://career.cefalo.com/",
+    highlights: [
+      { label: "Overview", text: "Team member on a large-scale, production-grade ATS with a public job portal and an internal HR/admin dashboard for end-to-end recruitment." },
+      { label: "APIs", text: "Developed and extended RESTful APIs across NestJS modules: candidate management, job postings, interview scheduling, evaluations, RBAC, and ABAC." },
+      { label: "Integrations", text: "Google Calendar API for automated interview scheduling and HackerRank API for in-platform coding assessments." },
+      { label: "HR Tooling", text: "Multi-stage candidate tracking, dynamic application forms, and bulk Excel/PDF export for reporting." },
+      { label: "AI Shortlisting", text: "AI-powered candidate scoring against job requirements, reducing manual screening effort for HR." },
+      { label: "Agentic Interview Workflow", text: "14-step LangGraph.js workflow covering question planning, recruiter review, candidate interviews, evaluation, and hiring decisions, with human-in-the-loop checkpoints and persistent state." },
+      { label: "Real-Time Voice AI", text: "Conversational interview engine on LiveKit Agents and ElevenLabs (STT/TTS) with LLM-driven turn management for dynamic follow-ups, clarification, and natural voice interaction." },
+      { label: "Multi-Model Evaluation", text: "Gemini, Claude, and OpenAI behind a role-based model registry, scoring candidate responses against structured criteria with evidence and cross-model quality validation." },
+    ],
+  },
+  {
     title: "AI Teaching Assistant",
     label: "Agentic RAG Study Platform",
     ai: true,
@@ -155,23 +176,21 @@ export const projects = [
     preview: aiTeachingAssistantPreview,
   },
   {
-    title: "Shikkhakosh",
-    label: "Full-Stack E-Commerce",
+    title: "AI-Ready Cefalo Web",
+    label: "GEO Audit & Optimization",
+    ai: true,
     difficulty: "S" as Rank,
     blurb:
-      "Co-founded and architected a production e-commerce platform serving real customers at shikkhakosh.com — a Turborepo monorepo with a customer storefront, admin dashboard, and REST API sharing UI components and TypeScript types. Engineered a NestJS backend of 20+ domain modules covering the full commerce lifecycle, integrated Steadfast Courier for bulk order dispatch, secured it with JWT refresh-token rotation and Google/Facebook OAuth, and shipped the containerized stack to a Hostinger VPS via Coolify with separate dev and production environments.",
-    tech: ["Next.js 14", "NestJS", "TypeScript", "Prisma", "MySQL", "Tailwind CSS", "Passport.js", "JWT", "Docker", "Turborepo", "Coolify", "Hostinger"],
-    link: "https://shikkhakosh.com",
+      "Audited cefalo.com for visibility to AI assistants (ChatGPT, Claude, Gemini) and found no JSON-LD structured data, no AI-crawler rules in robots.txt, and no llms.txt, with a baseline AI-readiness score of 61%. Planned a three-phase GEO strategy covering technical fixes, answer-page content, and entity building, with a KPI baseline and fixed re-scan schedule to measure results. Implemented Organization and FAQPage schema, AI-crawler rules for GPTBot, ClaudeBot, and PerplexityBot, llms.txt, 404 redirects, and richer meta descriptions, in English and Norwegian. Raised the live is-agentic.com AI-readiness score for cefalo.com from 61% to 75%, making the company's facts directly readable and citable by AI search.",
+    tech: ["GEO", "Schema.org / JSON-LD", "llms.txt", "robots.txt", "AI Crawlers", "Content Negotiation", "GA4", "HubSpot"],
+    link: "https://is-agentic.com/scan/cefalo.com",
+    preview: aiReadyCefaloPreview,
     highlights: [
-      { label: "Overview", text: "Co-founded and architected a production e-commerce platform live at shikkhakosh.com, owning it from data model to deployment." },
-      { label: "Architecture", text: "A Turborepo monorepo where the storefront, admin dashboard and REST API share UI component and TypeScript type libraries, so types stay consistent across all apps." },
-      { label: "Backend", text: "20+ NestJS modules covering the full commerce lifecycle: product variants, nested categories, coupons and rewards, review moderation, and push notifications." },
-      { label: "Logistics", text: "Steadfast Courier integration for sending and cancelling orders in bulk from the admin panel." },
-      { label: "Invoicing", text: "Custom invoice generation built into the order flow." },
-      { label: "Auth & Security", text: "JWT login with refresh-token rotation, plus Google and Facebook sign-in through Passport.js." },
-      { label: "DevOps", text: "Docker for the whole stack, deployed to a Hostinger VPS via Coolify, with separate development and production environments." },
+      { label: "AI-Readiness Audit", text: "Audited cefalo.com for visibility to AI assistants (ChatGPT, Claude, Gemini): no JSON-LD structured data, no AI-crawler rules in robots.txt, and no llms.txt, with a baseline AI-readiness score of 61%." },
+      { label: "Optimization Roadmap", text: "Three-phase GEO strategy covering technical fixes, answer-page content, and entity building, with a KPI baseline and fixed re-scan schedule." },
+      { label: "Implementation", text: "Organization and FAQPage schema, AI-crawler rules for GPTBot, ClaudeBot, and PerplexityBot, llms.txt, 404 redirects, and richer meta descriptions, in English and Norwegian." },
+      { label: "Measured Result", text: "Raised the live is-agentic.com AI-readiness score for cefalo.com from 61% to 75%, making the company's facts directly readable and citable by AI search." },
     ],
-    preview: shikkhakoshPreview,
   },
   {
     title: "Volue ASA, Norway",
@@ -212,41 +231,23 @@ export const projects = [
     ],
   },
   {
-    title: "AI Application Tracking System",
-    label: "Applicant Tracking System",
-    ai: true,
+    title: "Shikkhakosh",
+    label: "Full-Stack E-Commerce",
     difficulty: "S" as Rank,
     blurb:
-      "Contributed as a team member to a large-scale, production-grade ATS featuring a public job portal and an internal HR/admin dashboard, supporting end-to-end recruitment workflows. Developed and extended RESTful APIs across multiple NestJS modules covering candidate management, job postings, interview scheduling, evaluations, RBAC, and ABAC. Integrated Google Calendar API for automated interview scheduling and HackerRank API for in-platform coding assessments. Implemented multi-stage candidate tracking, dynamic application forms, and bulk Excel/PDF export for HR/admin reporting. Developed an AI-powered candidate shortlisting and scoring feature that automatically evaluates applicants against job requirements, reducing manual screening effort for the HR team. Architected a 14-step agentic interview workflow using LangGraph.js, supporting automated question planning, recruiter review, candidate interviews, evaluation, and hiring decisions with human-in-the-loop checkpoints and persistent workflow state. Built a real-time conversational interview engine using LiveKit Agents, ElevenLabs (STT/TTS), and LLM-driven turn management, enabling dynamic follow-up questions, response clarification, and natural voice interactions. Integrated Gemini, Claude, and OpenAI through a role-based model registry to evaluate candidate responses against structured criteria with evidence-based scoring and cross-model quality validation.",
-    tech: ["TypeScript", "NestJS", "Next.js", "Prisma", "MySQL", "Ant Design", "Zustand", "Redis", "AWS S3", "Docker", "JWT", "LangGraph.js", "LangChain", "LiveKit Agents", "ElevenLabs", "Gemini", "Claude", "OpenAI", "Langfuse", "OpenTelemetry"],
-    preview: atsPreview,
-    link: "https://career.cefalo.com/",
+      "Co-founded and architected a production e-commerce platform serving real customers at shikkhakosh.com — a Turborepo monorepo with a customer storefront, admin dashboard, and REST API sharing UI components and TypeScript types. Engineered a NestJS backend of 20+ domain modules covering the full commerce lifecycle, integrated Steadfast Courier for bulk order dispatch, secured it with JWT refresh-token rotation and Google/Facebook OAuth, and shipped the containerized stack to a Hostinger VPS via Coolify with separate dev and production environments.",
+    tech: ["Next.js 14", "NestJS", "TypeScript", "Prisma", "MySQL", "Tailwind CSS", "Passport.js", "JWT", "Docker", "Turborepo", "Coolify", "Hostinger"],
+    link: "https://shikkhakosh.com",
     highlights: [
-      { label: "Overview", text: "Team member on a large-scale, production-grade ATS with a public job portal and an internal HR/admin dashboard for end-to-end recruitment." },
-      { label: "APIs", text: "Developed and extended RESTful APIs across NestJS modules: candidate management, job postings, interview scheduling, evaluations, RBAC, and ABAC." },
-      { label: "Integrations", text: "Google Calendar API for automated interview scheduling and HackerRank API for in-platform coding assessments." },
-      { label: "HR Tooling", text: "Multi-stage candidate tracking, dynamic application forms, and bulk Excel/PDF export for reporting." },
-      { label: "AI Shortlisting", text: "AI-powered candidate scoring against job requirements, reducing manual screening effort for HR." },
-      { label: "Agentic Interview Workflow", text: "14-step LangGraph.js workflow covering question planning, recruiter review, candidate interviews, evaluation, and hiring decisions, with human-in-the-loop checkpoints and persistent state." },
-      { label: "Real-Time Voice AI", text: "Conversational interview engine on LiveKit Agents and ElevenLabs (STT/TTS) with LLM-driven turn management for dynamic follow-ups, clarification, and natural voice interaction." },
-      { label: "Multi-Model Evaluation", text: "Gemini, Claude, and OpenAI behind a role-based model registry, scoring candidate responses against structured criteria with evidence and cross-model quality validation." },
+      { label: "Overview", text: "Co-founded and architected a production e-commerce platform live at shikkhakosh.com, owning it from data model to deployment." },
+      { label: "Architecture", text: "A Turborepo monorepo where the storefront, admin dashboard and REST API share UI component and TypeScript type libraries, so types stay consistent across all apps." },
+      { label: "Backend", text: "20+ NestJS modules covering the full commerce lifecycle: product variants, nested categories, coupons and rewards, review moderation, and push notifications." },
+      { label: "Logistics", text: "Steadfast Courier integration for sending and cancelling orders in bulk from the admin panel." },
+      { label: "Invoicing", text: "Custom invoice generation built into the order flow." },
+      { label: "Auth & Security", text: "JWT login with refresh-token rotation, plus Google and Facebook sign-in through Passport.js." },
+      { label: "DevOps", text: "Docker for the whole stack, deployed to a Hostinger VPS via Coolify, with separate development and production environments." },
     ],
-  },
-  {
-    title: "Thai Craft Learning",
-    label: "Full-Stack CMS Platform",
-    difficulty: "A" as Rank,
-    blurb:
-      "A full-stack content management and learning platform for Thai arts and crafts. Supports user authentication, article creation with rich-text editing, revision/publication workflows, file/image uploads with processing, collections, tags, homepage management, reporting, and daily usage statistics — served through a React frontend with an Express/Node.js REST API.",
-    tech: ["Node.js", "Express.js", "TypeScript", "React 18", "Material UI", "MariaDB", "Knex.js", "JWT", "Docker", "Nginx"],
-    preview: thaiCraftPreview,
-    highlights: [
-      { label: "Overview", text: "Full-stack content management and learning platform for Thai arts and crafts." },
-      { label: "Content", text: "Article creation with rich-text editing and revision/publication workflows." },
-      { label: "Media", text: "File/image uploads with processing, collections, tags, and homepage management." },
-      { label: "Insights", text: "Reporting and daily usage statistics." },
-      { label: "Stack", text: "React frontend backed by an Express/Node.js REST API." },
-    ],
+    preview: shikkhakoshPreview,
   },
 ];
 

@@ -485,7 +485,7 @@ export default function Navbar() {
             className="overflow-hidden md:hidden"
             style={{
               borderTop: `1px solid rgba(${palette.primaryRGB},0.2)`,
-              background: "rgba(5,3,12,0.97)",
+              background: "rgb(5,3,12)",
             }}
           >
             {navLinks.map((l, i) => {
