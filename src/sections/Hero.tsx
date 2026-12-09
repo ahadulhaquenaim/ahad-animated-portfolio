@@ -284,7 +284,7 @@ const ACHIEVEMENTS: Achievement[] = [
     rarity: "S-RANK · AI",
     rarityColor: "#22d3ee",
     title: "AI Integration Specialist",
-    desc: "LLM · RAG · LangChain",
+    desc: "Agentic AI · RAG · LangChain · LangGraph",
     xp: "+3000 XP",
     isAI: true,
   },

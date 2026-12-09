@@ -287,6 +287,20 @@ function CertCarousel() {
     return () => window.removeEventListener("keydown", handler);
   }, [go]);
 
+  // On phones the side cards peek in only ~40px; at 55% opacity their clipped
+  // titles read as stray text, so fade + blur them into pure silhouettes.
+  const [narrow, setNarrow] = useState(
+    () => typeof window !== "undefined" && window.matchMedia("(max-width: 640px)").matches,
+  );
+  useEffect(() => {
+    const mq = window.matchMedia("(max-width: 640px)");
+    const onChange = () => setNarrow(mq.matches);
+    mq.addEventListener("change", onChange);
+    return () => mq.removeEventListener("change", onChange);
+  }, []);
+  const sideOpacity = narrow ? 0.18 : 0.55;
+  const sideBlur = narrow ? "blur(3px)" : "blur(0.8px)";
+
   const onPointerDown = (e: React.PointerEvent) => {
     dragStart.current = e.clientX;
     setDragging(true);
@@ -322,16 +336,16 @@ function CertCarousel() {
       x: "-62%",
       scale: 0.82,
       rotateY: 22,
-      opacity: 0.55,
-      filter: "blur(0.8px)",
+      opacity: sideOpacity,
+      filter: sideBlur,
       zIndex: 6,
     },
     right: {
       x: "62%",
       scale: 0.82,
       rotateY: -22,
-      opacity: 0.55,
-      filter: "blur(0.8px)",
+      opacity: sideOpacity,
+      filter: sideBlur,
       zIndex: 6,
     },
     "far-left": {
